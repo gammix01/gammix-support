@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMMIX | 겜믹스 응원하기</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at top,
+        #172e50,
+        #0b1220 65%
+    );
+    color: #f1f5f9;
+    font-family: "Pretendard", "Malgun Gothic", sans-serif;
+    padding: 40px 16px;
+}
+
+.container {
+    max-width: 520px;
+    margin: auto;
+}
+
+.logo {
+    font-size: 48px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: #22c5f5;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 16px 0;
+    letter-spacing: -1px;
+}
+
+.sub {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.card {
+    background: #111c2e;
+    border: 1px solid #293a50;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 20px 50px #00000025;
+}
+
+.option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 19px 16px;
+    margin-bottom: 10px;
+    background: #18263b;
+    border: 1px solid #304159;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.option:hover {
+    border-color: #38bdf8;
+    transform: translateY(-1px);
+}
+
+.option.selected {
+    border-color: #38bdf8;
+    background: #153b58;
+}
+
+.emoji {
+    font-size: 26px;
+}
+
+.price {
+    margin-left: auto;
+    color: #e2e8f0;
+    font-size: 15px;
+}
+
+.primary {
+    width: 100%;
+    padding: 17px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(
+        100deg,
+        #079dcc,
+        #1760df
+    );
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.2s;
+}
+
+.primary:hover {
+    filter: brightness(1.15);
+}
+
+.secondary {
+    width: 100%;
+    padding: 14px;
+    background: #1d2c40;
+    border: 1px solid #384b63;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.secondary:hover {
+    background: #293c55;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #475569;
+    background: #0d1729;
+    color: white;
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+.account {
+    padding: 22px 16px;
+    background: #0b1424;
+    border: 1px solid #304159;
+    border-radius: 12px;
+    margin: 24px 0;
+}
+
+.account-number {
+    font-size: clamp(18px, 5vw, 27px);
+    font-weight: bold;
+    margin: 14px 0;
+    overflow-wrap: anywhere;
+}
+
+.label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #38bdf8;
+}
+
+.amount {
+    font-size: 36px;
+    font-weight: 900;
+    color: #38bdf8;
+    margin: 16px 0;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 28px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #304159;
+    margin: 20px 0;
+}
+
+#copyMessage {
+    min-height: 20px;
+    margin-top: 14px;
+    color: #38bdf8;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 400px) {
+    body {
+        padding: 24px 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .option {
+        padding: 16px 12px;
+        font-size: 14px;
+        gap: 10px;
+    }
+
+    .price {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">GAM<span>MIX</span></div>
+
+    <p class="label">SUPPORT GAMMIX</p>
+
+    <h1>겜믹스 응원하기</h1>
+
+    <p class="sub">
+        한글패치 · 모드 개발 · 게임 콘텐츠 제작<br>
+        여러분의 응원이 창작 활동에 큰 힘이 됩니다.
+    </p>
+</header>
+
+<div class="card" id="selectPage">
+
+    <button class="option selected"
+            onclick="selectAmount(2000,this)">
+        <span class="emoji">☕</span>
+        커피 한 잔
+        <span class="price">2,000원</span>
+    </button>
+
+    <button class="option"
+            onclick="selectAmount(4000,this)">
+        <span class="emoji">☕</span>
+        커피 두 잔
+        <span class="price">4,000원</span>
+    </button>
+
+    <button class="option"
+            onclick="selectAmount(10000,this)">
+        <span class="emoji">🍔</span>
+        든든한 한 끼
+        <span class="price">10,000원</span>
+    </button>
+
+    <button class="option"
+            onclick="selectAmount(20000,this)">
+        <span class="emoji">🍗</span>
+        치킨 한 마리
+        <span class="price">20,000원</span>
+    </button>
+
+    <button class="option"
+            onclick="selectAmount(0,this)">
+        <span class="emoji">💙</span>
+        자유 후원
+        <span class="price">직접 입력</span>
+    </button>
+
+    <input id="customAmount"
+           class="hidden"
+           type="number"
+           min="1"
+           step="1"
+           inputmode="numeric"
+           placeholder="후원 금액을 입력해 주세요">
+
+    <button class="primary" onclick="showPayment()">
+        후원하기
+    </button>
+
+</div>
+
+<div class="card hidden" id="paymentPage">
+
+    <p class="label">PAYMENT</p>
+
+    <h1>카카오뱅크 계좌 후원</h1>
+
+    <div class="amount" id="displayAmount"></div>
+
+    <div class="account">
+
+        <strong>카카오뱅크</strong>
+
+        <p class="sub">
+            활동명: 겜믹스 (GAMMIX)
+        </p>
+
+        <div class="account-number" id="accountNumber">
+            3333-39-0654201
+        </div>
+
+        <button class="primary" onclick="copyAccount()">
+            계좌번호 복사
+        </button>
+
+        <button class="secondary" onclick="copyAmount()">
+            후원 금액 복사
+        </button>
+
+        <div id="copyMessage" role="status"></div>
+
+    </div>
+
+    <p class="sub">
+        은행 앱에서 실제 예금주와 금액을 확인한 후
+        직접 송금해 주세요.<br><br>
+
+        계좌번호 복사만으로 송금되지 않습니다.
+        예금주를 확인할 수 없거나 확신이 없다면
+        송금하지 마세요.
+    </p>
+
+    <button class="secondary" onclick="goBack()">
+        돌아가기
+    </button>
+
+</div>
+
+<footer>
+    모든 한글패치와 모드는 후원 여부와 관계없이
+    무료로 제공됩니다.<br>
+
+    겜믹스의 활동을 응원해 주셔서 감사합니다.
+
+    <hr>
+
+    © GAMMIX
+</footer>
+
+</div>
+
+<script>
+
+let selectedAmount = 2000;
+let finalAmount = 2000;
+
+function selectAmount(amount, element) {
+
+    selectedAmount = amount;
+
+    document.querySelectorAll(".option").forEach(
+        button => button.classList.remove("selected")
+    );
+
+    element.classList.add("selected");
+
+    document.getElementById("customAmount")
+        .classList.toggle("hidden", amount !== 0);
+
+    if (amount === 0) {
+        document.getElementById("customAmount").focus();
+    }
+}
+
+function showPayment() {
+
+    finalAmount = selectedAmount === 0
+        ? Number(document.getElementById("customAmount").value)
+        : selectedAmount;
+
+    if (!Number.isSafeInteger(finalAmount) || finalAmount <= 0) {
+        alert("올바른 후원 금액을 입력해 주세요.");
+        return;
+    }
+
+    document.getElementById("displayAmount").textContent =
+        finalAmount.toLocaleString("ko-KR") + "원";
+
+    document.getElementById("selectPage")
+        .classList.add("hidden");
+
+    document.getElementById("paymentPage")
+        .classList.remove("hidden");
+
+    document.getElementById("copyMessage").textContent = "";
+
+    window.scrollTo(0,0);
+}
+
+async function copyText(value, message) {
+
+    try {
+
+        await navigator.clipboard.writeText(value);
+
+        document.getElementById("copyMessage").textContent =
+            message;
+
+    } catch {
+
+        document.getElementById("copyMessage").textContent =
+            "복사할 수 없습니다. 직접 복사해 주세요.";
+    }
+}
+
+function copyAccount() {
+
+    copyText(
+        "3333-39-0654201",
+        "✓ 계좌번호가 복사되었습니다."
+    );
+}
+
+function copyAmount() {
+
+    copyText(
+        String(finalAmount),
+        "✓ 후원 금액이 복사되었습니다."
+    );
+}
+
+function goBack() {
+
+    document.getElementById("paymentPage")
+        .classList.add("hidden");
+
+    document.getElementById("selectPage")
+        .classList.remove("hidden");
+
+    window.scrollTo(0,0);
+}
+
+</script>
+
+</body>
+</html>
