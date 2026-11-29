@@ -121,8 +121,13 @@ h1 {
     transition: 0.2s;
 }
 
-.primary:hover {
+.primary:hover:not(:disabled) {
     filter: brightness(1.15);
+}
+
+.primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .secondary {
@@ -150,6 +155,16 @@ input {
     color: white;
     font-size: 16px;
     margin-top: 8px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
+
+button:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
 }
 
 .account {
@@ -248,7 +263,8 @@ hr {
 
 <div class="card" id="selectPage">
 
-    <button class="option selected"
+    <button class="option"
+            aria-pressed="false"
             onclick="selectAmount(2000,this)">
         <span class="emoji">☕</span>
         커피 한 잔
@@ -256,30 +272,34 @@ hr {
     </button>
 
     <button class="option"
+            aria-pressed="false"
             onclick="selectAmount(4000,this)">
-        <span class="emoji">☕</span>
-        커피 두 잔
+        <span class="emoji">🧡</span>
+        따뜻한 응원
         <span class="price">4,000원</span>
     </button>
 
     <button class="option"
+            aria-pressed="false"
             onclick="selectAmount(10000,this)">
-        <span class="emoji">🍔</span>
-        든든한 한 끼
+        <span class="emoji">💙</span>
+        든든한 응원
         <span class="price">10,000원</span>
     </button>
 
     <button class="option"
+            aria-pressed="false"
             onclick="selectAmount(20000,this)">
-        <span class="emoji">🍗</span>
-        치킨 한 마리
-        <span class="price">20,000원</span>
+        <span class="emoji">🪙</span>
+        크레딧 충전(속도 향상)
+        <span class="price">29,000원</span>
     </button>
 
     <button class="option"
+            aria-pressed="false"
             onclick="selectAmount(0,this)">
-        <span class="emoji">💙</span>
-        자유 후원
+        <span class="emoji">❤️</span>
+        자유 응원
         <span class="price">직접 입력</span>
     </button>
 
@@ -289,19 +309,24 @@ hr {
            min="1"
            step="1"
            inputmode="numeric"
-           placeholder="후원 금액을 입력해 주세요">
+           aria-label="응원 금액"
+           placeholder="원하시는 금액을 입력해 주세요"
+           oninput="updateButton()">
 
-    <button class="primary" onclick="showPayment()">
-        후원하기
+    <button class="primary"
+            id="supportButton"
+            onclick="showPayment()"
+            disabled>
+        응원 보내기
     </button>
 
 </div>
 
 <div class="card hidden" id="paymentPage">
 
-    <p class="label">PAYMENT</p>
+    <p class="label">SUPPORT</p>
 
-    <h1>카카오뱅크 계좌 후원</h1>
+    <h1>응원 계좌 안내</h1>
 
     <div class="amount" id="displayAmount"></div>
 
@@ -322,17 +347,18 @@ hr {
         </button>
 
         <button class="secondary" onclick="copyAmount()">
-            후원 금액 복사
+            응원 금액 복사
         </button>
 
         <div id="copyMessage" role="status"></div>
 
     </div>
 
-<p class="sub">
-    후원 여부는 패치 공개 일정이나 한글화 대상 선정에 영향을 주지 않습니다.<br>
-    이 점 양해 부탁드리겠습니다. 감사합니다.
-</p>
+    <p class="sub">
+        보내주시는 응원에 진심으로 감사드립니다.<br>
+        후원 여부는 패치 공개 일정이나 한글화 대상
+        선정에 영향을 주지 않습니다.
+    </p>
 
     <button class="secondary" onclick="goBack()">
         돌아가기
@@ -344,7 +370,7 @@ hr {
     모든 한글패치와 모드는 후원 여부와 관계없이
     무료로 제공됩니다.<br>
 
-    겜믹스의 활동을 응원해 주셔서 감사합니다.
+    겜믹스의 활동에 관심을 가져주셔서 감사합니다.
 
     <hr>
 
@@ -355,18 +381,20 @@ hr {
 
 <script>
 
-let selectedAmount = 2000;
-let finalAmount = 2000;
+let selectedAmount = null;
+let finalAmount = 0;
 
 function selectAmount(amount, element) {
 
     selectedAmount = amount;
 
-    document.querySelectorAll(".option").forEach(
-        button => button.classList.remove("selected")
-    );
+    document.querySelectorAll(".option").forEach(button => {
+        button.classList.remove("selected");
+        button.setAttribute("aria-pressed", "false");
+    });
 
     element.classList.add("selected");
+    element.setAttribute("aria-pressed", "true");
 
     document.getElementById("customAmount")
         .classList.toggle("hidden", amount !== 0);
@@ -374,16 +402,35 @@ function selectAmount(amount, element) {
     if (amount === 0) {
         document.getElementById("customAmount").focus();
     }
+
+    updateButton();
+}
+
+function getAmount() {
+
+    if (selectedAmount === null) {
+        return 0;
+    }
+
+    return selectedAmount === 0
+        ? Number(document.getElementById("customAmount").value)
+        : selectedAmount;
+}
+
+function updateButton() {
+
+    const amount = getAmount();
+
+    document.getElementById("supportButton").disabled =
+        !Number.isSafeInteger(amount) || amount <= 0;
 }
 
 function showPayment() {
 
-    finalAmount = selectedAmount === 0
-        ? Number(document.getElementById("customAmount").value)
-        : selectedAmount;
+    finalAmount = getAmount();
 
     if (!Number.isSafeInteger(finalAmount) || finalAmount <= 0) {
-        alert("올바른 후원 금액을 입력해 주세요.");
+        alert("올바른 응원 금액을 입력해 주세요.");
         return;
     }
 
@@ -403,24 +450,53 @@ function showPayment() {
 
 async function copyText(value, message) {
 
+    const status = document.getElementById("copyMessage");
+
     try {
 
         await navigator.clipboard.writeText(value);
 
-        document.getElementById("copyMessage").textContent =
-            message;
+        status.textContent = message;
 
     } catch {
 
-        document.getElementById("copyMessage").textContent =
-            "복사할 수 없습니다. 직접 복사해 주세요.";
+        // 클립보드 API를 지원하지 않는 환경 대응
+        const temp = document.createElement("textarea");
+
+        temp.value = value;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+
+        document.body.appendChild(temp);
+
+        temp.focus();
+        temp.select();
+
+        try {
+
+            const copied = document.execCommand("copy");
+
+            status.textContent = copied
+                ? message
+                : "복사할 수 없습니다. 직접 복사해 주세요.";
+
+        } catch {
+
+            status.textContent =
+                "복사할 수 없습니다. 직접 복사해 주세요.";
+
+        } finally {
+
+            temp.remove();
+        }
     }
 }
 
 function copyAccount() {
 
     copyText(
-        "3333-39-0654201",
+        document.getElementById("accountNumber")
+            .textContent.trim(),
         "✓ 계좌번호가 복사되었습니다."
     );
 }
@@ -429,7 +505,7 @@ function copyAmount() {
 
     copyText(
         String(finalAmount),
-        "✓ 후원 금액이 복사되었습니다."
+        "✓ 응원 금액이 복사되었습니다."
     );
 }
 
